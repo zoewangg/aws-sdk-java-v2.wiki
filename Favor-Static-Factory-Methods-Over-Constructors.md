@@ -1,0 +1,49 @@
+This page describes the structures and conventions used to initialize a class.
+
+### Advantages of Using Static Factory Methods
+Static factory methods are preferable than constructors for the following reasons:
+- Static factory methods provide meaningful names than constructors, which better describe the objects being returned and improve the readability of the codes.
+```java
+// With static factory method, giving a hint that a foobar provider with default settings is being created.
+FoobarProvider defaultProvider = FoobarProvider.defaultFoobarProvider(); 
+
+// With constructor
+FoobarProvider defaultProvider = new FoobarProvider(); 
+```
+- Useful when work with immutable classes as we can reuse the same object instead of creating new object every time when it is invoked. 
+- Static factory methods can return any subtype of that class and this gives us flexibility to write a separate factory class to return different subclasses if needed.
+### Example
+```java
+public class DefaultCredentialsProvider implements AwsCredentialsProvider, SdkAutoCloseable {
+
+    private static final DefaultCredentialsProvider DEFAULT_CREDENTIALS_PROVIDER = new DefaultCredentialsProvider(builder());
+
+    private DefaultCredentialsProvider(Builder builder) {
+        this.providerChain = createChain(builder);
+    }
+
+    public static DefaultCredentialsProvider create() {
+        return DEFAULT_CREDENTIALS_PROVIDER;
+    }
+    
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static final class Builder { 
+      // ...
+    }
+    // ...
+}
+
+
+// There are two ways to create new instance
+DefaultCredentialsProvider defaultCredentialsProvider1 = DefaultCredentialsProvider.create();
+DefaultCredentialsProvider defaultCredentialsProvider2 = DefaultCredentialsProvider.builder().build;
+```
+### Naming Conventions
+The naming conventions for the static factory methods:
+- `create()`, `create(params)` when creating a new instance
+eg: `DynamoDBClient.create()`
+- `defaultXXX()` when returning an instance with default settings.
+eg: `BackoffStrategy.defaultStrategy()`
