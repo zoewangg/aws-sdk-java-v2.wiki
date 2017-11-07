@@ -1,6 +1,6 @@
 This page describes the structures and conventions used to initialize a class.
 
-### Advantages of Using Static Factory Methods
+### Static Factory Methods vs. Constructors
 Static factory methods are preferable than constructors for the following reasons:
 - Static factory methods provide meaningful names compared with constructors, which improves the readability of the codes by describing the objects being returned.
 ```java
@@ -12,6 +12,13 @@ FoobarProvider defaultProvider = new FoobarProvider();
 ```
 - They are useful when work with immutable classes as we can reuse the same object instead of creating new object every time when it is invoked. 
 - Static factory methods can return any subtype of that class and this gives us flexibility to write a separate factory class to return different subclasses if needed.
+
+There are a few disadvantages of static factory methods:
+- It might not be straightforward for the users to use static factory method to create new instances compared with constructors, but this can be improved by providing a set of common method names such as `create()` and smart IDEs such as IntelliJ and Eclipse can also give hints and help auto-completing.
+- Classes without public or protected constructors cannot be subclassed, but this could encourage us to use composition instead of inheritance. 
+
+In general, we should favor static factory methods over constructors.
+
 ### Example
 ```java
 public class DefaultCredentialsProvider implements AwsCredentialsProvider, SdkAutoCloseable {
