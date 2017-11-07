@@ -2,7 +2,7 @@ This page describes the structures and conventions used to initialize a class.
 
 ### Advantages of Using Static Factory Methods
 Static factory methods are preferable than constructors for the following reasons:
-- Static factory methods provide meaningful names than constructors, which better describe the objects being returned and improve the readability of the codes.
+- Static factory methods provide meaningful names compared with constructors, which improves the readability of the codes by describing the objects being returned.
 ```java
 // With static factory method, giving a hint that a foobar provider with default settings is being created.
 FoobarProvider defaultProvider = FoobarProvider.defaultFoobarProvider(); 
