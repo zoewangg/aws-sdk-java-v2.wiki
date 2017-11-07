@@ -10,7 +10,7 @@ FoobarProvider defaultProvider = FoobarProvider.defaultFoobarProvider();
 // With constructor
 FoobarProvider defaultProvider = new FoobarProvider(); 
 ```
-- Useful when work with immutable classes as we can reuse the same object instead of creating new object every time when it is invoked. 
+- They are useful when work with immutable classes as we can reuse the same object instead of creating new object every time when it is invoked. 
 - Static factory methods can return any subtype of that class and this gives us flexibility to write a separate factory class to return different subclasses if needed.
 ### Example
 ```java
